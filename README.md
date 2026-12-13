@@ -910,8 +910,8 @@ mindmap
 | Degree / Qualification | Institution | Duration | Score / Board |
 |:---|:---|:---:|:---:|
 | 🎓 **B.E. — Electronics & Communication Engineering** | Rajalakshmi Institute of Technology, Chennai | 2024 – 2028 *(Expected)* | **CGPA: 8.65 / 10**<br/><sub>Currently in 3rd Year</sub> |
-| 🏫 **Higher Secondary Certificate (HSC — Class XII)** | Montfort Matriculation Higher Secondary School, Chennai | 2023 – 2024 | **95%**<br/><sub>Tamil Nadu State Board</sub> |
-| 🏫 **Secondary School Leaving Certificate (SSLC — Class X)** | Montfort Matriculation Higher Secondary School, Chennai | 2021 – 2022 | **94%**<br/><sub>Tamil Nadu State Board</sub> |
+| 🏫 **Higher Secondary Certificate (HSC — Class XII)** | Montfort Matriculation Higher Secondary School, Tindivanam | 2023 – 2024 | **95%**<br/><sub>Tamil Nadu State Board</sub> |
+| 🏫 **Secondary School Leaving Certificate (SSLC — Class X)** | Montfort Matriculation Higher Secondary School, Tindivanam | 2021 – 2022 | **94%**<br/><sub>Tamil Nadu State Board</sub> |
 
 <br/>
 

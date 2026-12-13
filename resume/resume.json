@@ -1,7 +1,7 @@
 {
   "personal": {
     "name": "Barath R",
-    "title": "Embedded Systems & Firmware Engineer | RISC-V, RTOS & IoT Systems",
+    "title": "Embedded Systems & Firmware Engineer",
     "location": "Chennai, India",
     "phone": "+91-9442169681",
     "email": "barath5727@gmail.com",
@@ -12,7 +12,7 @@
     "portfolio": "https://barath0508-portfolio.vercel.app",
     "portfolio_display": "barath0508-portfolio.vercel.app"
   },
-  "summary": "Third-year Electronics & Communication Engineering student and Embedded Firmware Engineer specializing in bare-metal systems, RTOS architecture (FreeRTOS & Zephyr RTOS), and hardware bring-up. Experienced in developing close to the silicon -- from register-level RISC-V trap handlers to peripheral device drivers (I2C, SPI, UART, DMA), sensor fusion, and edge IoT telemetry pipelines. Seeking an Embedded Systems Engineer internship/entry-level role to build high-reliability, real-time connected hardware products.",
+  "summary": "ECE undergraduate specializing in bare-metal firmware, RTOS development (FreeRTOS, Zephyr), and hardware bring-up. Experienced in RISC-V interrupt handling, real-time control loops, custom PCB design, and RF/IoT systems; seeking an Embedded Systems or Firmware Engineering role.",
   "education": [
     {
       "degree": "B.E. Electronics and Communication Engineering",
@@ -23,14 +23,14 @@
     },
     {
       "degree": "Higher Secondary Certificate (HSC) -- Class XII",
-      "institution": "Montfort Matriculation Higher Secondary School, Chennai",
+      "institution": "Montfort Matriculation Higher Secondary School, Tindivanam",
       "period": "2023 -- 2024",
       "score": "Percentage: 95%",
       "notes": "Tamil Nadu State Board"
     },
     {
       "degree": "Secondary School Leaving Certificate (SSLC) -- Class X",
-      "institution": "Montfort Matriculation Higher Secondary School, Chennai",
+      "institution": "Montfort Matriculation Higher Secondary School, Tindivanam",
       "period": "2021 -- 2022",
       "score": "Percentage: 94%",
       "notes": "Tamil Nadu State Board"
@@ -117,13 +117,18 @@
     {
       "role": "Service Associate (Internship)",
       "organization": "Zebronics India Pvt. Ltd.",
-      "period": "Oct 2026 -- Present"
+      "period": "Oct 2026 -- Present",
+      "bullets": [
+        "Conducted hardware and PCB fault diagnosis, functional testing, and component-level soldering/repair",
+        "Executed quality control (QC) inspections and post-repair verification testing to ensure hardware reliability"
+      ]
     }
   ],
   "achievements": [
     {
+      "prefix": "Selected as a",
       "title": "Top 10 Finalist",
-      "event": "SAGE RF Microwave and Wireless Student Design Competition 2026"
+      "event": "the SAGE RF, Microwave, and Wireless Student Design Competition (2026)"
     }
   ]
 }

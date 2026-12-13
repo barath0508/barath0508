@@ -57,17 +57,19 @@ def escape_latex(text: str) -> str:
 def format_achievement(ach, latex: bool = False) -> str:
     """Formats a single achievement entry (dict or string) for LaTeX or HTML."""
     if isinstance(ach, dict):
+        prefix = ach.get("prefix", "")
         title = ach.get("title", "")
         event = ach.get("event", ach.get("description", ""))
-        if latex:
-            title_s = escape_latex(title)
-            event_s = escape_latex(event)
-            if title_s and event_s:
-                return f"\\textbf{{{title_s}}} in {event_s}"
-            return title_s or event_s
-        if title and event:
-            return f"<strong>{title}</strong> in {event}"
-        return title or event
+        parts = []
+        if prefix:
+            parts.append(escape_latex(prefix) if latex else prefix)
+        if title:
+            title_s = escape_latex(title) if latex else title
+            parts.append(f"\\textbf{{{title_s}}}" if latex else f"<strong>{title_s}</strong>")
+        if event:
+            event_s = escape_latex(event) if latex else event
+            parts.append(f"in {event_s}" if title else event_s)
+        return " ".join(parts)
     return escape_latex(ach) if latex else str(ach)
 
 
@@ -82,12 +84,12 @@ def build_latex(data: dict, compact: bool = False) -> str:
     achievements = data.get("achievements", [])
     languages = data.get("languages", [])
 
-    margin = "0.28in" if compact else "0.42in"
-    sec_top_space = "2.2pt" if compact else "5pt"
-    sec_bot_space = "0.8pt" if compact else "2pt"
-    item_sep = "0.2pt" if compact else "0.5pt"
-    top_sep = "0.3pt" if compact else "0.8pt"
-    proj_vspace = "0.8pt" if compact else "1.6pt"
+    margin = "0.35in" if compact else "0.42in"
+    sec_top_space = "5pt" if compact else "5pt"
+    sec_bot_space = "1.8pt" if compact else "2pt"
+    item_sep = "0.7pt" if compact else "0.5pt"
+    top_sep = "1.0pt" if compact else "0.8pt"
+    proj_vspace = "2.0pt" if compact else "1.6pt"
 
     contact_row_2 = f"\\href{{{personal['github']}}}{{{personal['github_display']}}} $\\vert$ \\href{{{personal['linkedin']}}}{{{personal['linkedin_display']}}}"
     if personal.get("portfolio"):
@@ -98,7 +100,7 @@ def build_latex(data: dict, compact: bool = False) -> str:
         lines.extend([
             r"\documentclass[a4paper,9pt]{extarticle}",
             r"\usepackage{extsizes}",
-            r"\usepackage[a4paper, top=0.28in, bottom=0.28in, left=0.32in, right=0.32in]{geometry}",
+            r"\usepackage[a4paper, top=0.35in, bottom=0.35in, left=0.36in, right=0.36in]{geometry}",
         ])
     else:
         lines.extend([
@@ -127,7 +129,7 @@ def build_latex(data: dict, compact: bool = False) -> str:
             f"\\titlespacing{{\\section}}{{0pt}}{{{sec_top_space}}}{{{sec_bot_space}}}",
             "",
             r"\newcommand{\resumeItem}[1]{\item #1}",
-            r"\newenvironment{resumeItemize}{\begin{itemize}[leftmargin=12pt, itemsep=0.2pt, parsep=0pt, topsep=0.4pt, partopsep=0pt]}{\end{itemize}}",
+            f"\\newenvironment{{resumeItemize}}{{\\begin{{itemize}}[leftmargin=12pt, itemsep={item_sep}, parsep=0pt, topsep={top_sep}, partopsep=0pt]}}{{\\end{{itemize}}}}",
         ])
     else:
         lines.extend([
@@ -155,16 +157,15 @@ def build_latex(data: dict, compact: bool = False) -> str:
 
     if compact:
         lines.extend([
-            r"\fontsize{9pt}{10.8pt}\selectfont",
+            r"\fontsize{9pt}{11.2pt}\selectfont",
             "",
             r"% ---------- HEADER ----------",
             r"\begin{center}",
-            f"    {{\\Large \\textbf{{{escape_latex(personal['name'])}}}}} \\\\[1.5pt]",
-            f"    \\textbf{{{escape_latex(personal['title'])}}} \\\\[1.5pt]",
+            f"    {{\\Large \\textbf{{{escape_latex(personal['name'])}}}}} \\\\[2pt]",
+            f"    \\textbf{{{escape_latex(personal['title'])}}} \\\\[2pt]",
             f"    {escape_latex(personal['location'])} $\\vert$ {escape_latex(personal['phone'])} $\\vert$ \\href{{mailto:{personal['email']}}}{{{personal['email']}}} \\\\",
             f"    {contact_row_2}",
             r"\end{center}",
-            r"\vspace{-3.5pt}",
         ])
     else:
         lines.extend([
@@ -197,7 +198,7 @@ def build_latex(data: dict, compact: bool = False) -> str:
             else:
                 lines.append(f"{escape_latex(edu['institution'])} \\hfill {escape_latex(edu['score'])}")
             if i < len(education) - 1:
-                lines.append(r"\\[1.5pt]")
+                lines.append(r"\\[2.2pt]")
     else:
         for i, edu in enumerate(education):
             lines.append(f"\\textbf{{{escape_latex(edu['degree'])}}} \\hfill {edu['period']} \\\\")
@@ -1169,23 +1170,23 @@ def build_standalone_print_html(data: dict, compact: bool = False) -> str:
     achievements = data.get("achievements", [])
     languages = data.get("languages", [])
 
-    page_margin = "5.5mm 8mm 5.5mm 8mm" if compact else "8mm 11mm 8mm 11mm"
-    body_size = "8.2pt" if compact else "9.0pt"
-    body_lh = "1.20" if compact else "1.30"
-    header_mb = "2.0px" if compact else "7px"
-    sec_title_mt = "2.5px" if compact else "6.5px"
-    sec_title_mb = "1.0px" if compact else "2.5px"
-    edu_proj_mb = "1.2px" if compact else "3.2px"
-    bullet_mb = "0.2px" if compact else "0.8px"
-    name_size = "16.5pt" if compact else "20pt"
-    title_size = "9.0pt" if compact else "10.5pt"
-    contact_size = "8.0pt" if compact else "8.8pt"
-    sec_title_size = "9.2pt" if compact else "10.0pt"
-    bullet_size = "8.1pt" if compact else "8.8pt"
-    skill_size = "8.1pt" if compact else "8.9pt"
-    stack_size = "7.8pt" if compact else "8.5pt"
-    sub_size = "7.9pt" if compact else "8.6pt"
-    wrap_padding = "10px 18px" if compact else "24px 28px"
+    page_margin = "7.5mm 10mm 7.5mm 10mm" if compact else "8mm 11mm 8mm 11mm"
+    body_size = "8.9pt" if compact else "9.0pt"
+    body_lh = "1.28" if compact else "1.30"
+    header_mb = "6px" if compact else "7px"
+    sec_title_mt = "6px" if compact else "6.5px"
+    sec_title_mb = "2.5px" if compact else "2.5px"
+    edu_proj_mb = "3.2px" if compact else "3.2px"
+    bullet_mb = "1.2px" if compact else "0.8px"
+    name_size = "19pt" if compact else "20pt"
+    title_size = "10.2pt" if compact else "10.5pt"
+    contact_size = "8.7pt" if compact else "8.8pt"
+    sec_title_size = "9.8pt" if compact else "10.0pt"
+    bullet_size = "8.7pt" if compact else "8.8pt"
+    skill_size = "8.7pt" if compact else "8.9pt"
+    stack_size = "8.3pt" if compact else "8.5pt"
+    sub_size = "8.4pt" if compact else "8.6pt"
+    wrap_padding = "18px 24px" if compact else "24px 28px"
 
     skills_rows = ""
     for s in skills:
