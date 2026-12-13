@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.1)  13 DEC 2026 07:28
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.1)  13 DEC 2026 11:57
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -272,15 +272,15 @@ LaTeX Font Info:    ... okay on input line 31.
 * layout: <same size as paper>
 * layoutoffset:(h,v)=(0.0pt,0.0pt)
 * modes: 
-* h-part:(L,W,R)=(23.12692pt, 551.25403pt, 23.12692pt)
-* v-part:(T,H,B)=(20.2355pt, 804.57584pt, 20.2355pt)
+* h-part:(L,W,R)=(26.01724pt, 545.47339pt, 26.01724pt)
+* v-part:(T,H,B)=(25.29494pt, 794.45697pt, 25.29494pt)
 * \paperwidth=597.50787pt
 * \paperheight=845.04684pt
-* \textwidth=551.25403pt
-* \textheight=804.57584pt
-* \oddsidemargin=-49.14307pt
-* \evensidemargin=-49.14307pt
-* \topmargin=-89.03448pt
+* \textwidth=545.47339pt
+* \textheight=794.45697pt
+* \oddsidemargin=-46.25275pt
+* \evensidemargin=-46.25275pt
+* \topmargin=-83.97505pt
 * \headheight=12.0pt
 * \headsep=25.0pt
 * \topskip=9.0pt
@@ -319,19 +319,13 @@ Package hyperref Info: Link coloring ON on input line 31.
 \everyMPtoPDFconversion=\toks22
 )
 LaTeX Font Info:    External font `cmex7' loaded for size
-(Font)              <6> on input line 37.
+(Font)              <6> on input line 38.
 LaTeX Font Info:    External font `cmex7' loaded for size
-(Font)              <5> on input line 37.
+(Font)              <5> on input line 38.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/bx/sc' undefined
-(Font)              using `OT1/cmr/bx/n' instead on input line 44.
-
-
-Overfull \hbox (8.04668pt too wide) in paragraph at lines 62--63
-[]\OT1/cmr/bx/sc/9 Embedded & Firmware: \OT1/cmr/m/n/9 FreeR-TOS, Zephyr RTOS, 
-ESP-IDF, Bare-Metal MMIO, De-vice Drivers, HAL/BSP, ISR, DMA, PWM/ADC 
- []
+(Font)              using `OT1/cmr/bx/n' instead on input line 43.
 
 [1
 
@@ -350,18 +344,18 @@ Package rerunfilecheck Info: File `resume.out' has not changed.
 Here is how much of TeX's memory you used:
  9703 strings out of 467050
  152142 string characters out of 5408429
- 608173 words of memory out of 5000000
+ 609173 words of memory out of 5000000
  39007 multiletter control sequences out of 15000+600000
  632362 words of font info for 53 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 74i,5n,79p,549b,438s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 74i,5n,79p,310b,438s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </opt/texlive/texdir/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></o
 pt/texlive/texdir/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></opt/tex
 live/texdir/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></opt/texlive/te
 xdir/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></opt/texlive/texdir/t
 exmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></opt/texlive/texdir/texmf-d
 ist/fonts/type1/public/cm-super/sfrm0900.pfb>
-Output written on resume.pdf (1 page, 93573 bytes).
+Output written on resume.pdf (1 page, 93300 bytes).
 PDF statistics:
  48 PDF objects out of 1000 (max. 8388607)
  32 compressed objects within 1 object stream
