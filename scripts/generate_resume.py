@@ -54,6 +54,23 @@ def escape_latex(text: str) -> str:
     return text
 
 
+def format_achievement(ach, latex: bool = False) -> str:
+    """Formats a single achievement entry (dict or string) for LaTeX or HTML."""
+    if isinstance(ach, dict):
+        title = ach.get("title", "")
+        event = ach.get("event", ach.get("description", ""))
+        if latex:
+            title_s = escape_latex(title)
+            event_s = escape_latex(event)
+            if title_s and event_s:
+                return f"\\textbf{{{title_s}}} in {event_s}"
+            return title_s or event_s
+        if title and event:
+            return f"<strong>{title}</strong> in {event}"
+        return title or event
+    return escape_latex(ach) if latex else str(ach)
+
+
 def build_latex(data: dict, compact: bool = False) -> str:
     """Renders resume.tex matching Barath's LaTeX template with auto-fit margins."""
     personal = data["personal"]
@@ -62,6 +79,7 @@ def build_latex(data: dict, compact: bool = False) -> str:
     skills = data.get("skills", [])
     projects = data.get("projects", [])
     experience = data.get("experience", [])
+    achievements = data.get("achievements", [])
     languages = data.get("languages", [])
 
     margin = "0.28in" if compact else "0.42in"
@@ -226,23 +244,40 @@ def build_latex(data: dict, compact: bool = False) -> str:
         lines.append(f"\\vspace{{{proj_vspace}}}")
         lines.append("")
 
-    lines.extend([
-        r"\section*{Technical Experience \& Leadership}",
-    ])
-    for exp in experience:
-        if exp.get("role") and exp.get("organization"):
-            role = escape_latex(exp["role"])
-            org = escape_latex(exp["organization"])
-            period = escape_latex(exp.get("period", ""))
-            loc = escape_latex(exp.get("location", ""))
-            lines.append(f"\\textbf{{{role}}} \\hfill {period} \\\\")
-            if loc:
-                lines.append(f"{org} \\hfill \\textit{{{loc}}}")
-            else:
-                lines.append(f"{org}")
-        lines.append(r"\begin{resumeItemize}")
-        for bullet in exp.get("bullets", []):
-            lines.append(f"    \\resumeItem{{{escape_latex(bullet)}}}")
+    if experience:
+        lines.extend([
+            r"% ---------- EXPERIENCE ----------",
+            r"\section*{Experience}",
+        ])
+        for i, exp in enumerate(experience):
+            if exp.get("role") and exp.get("organization"):
+                role = escape_latex(exp["role"])
+                org = escape_latex(exp["organization"])
+                period = escape_latex(exp.get("period", ""))
+                loc = escape_latex(exp.get("location", ""))
+                lines.append(f"\\textbf{{{role}}} \\hfill {period} \\\\")
+                if loc:
+                    lines.append(f"{org} \\hfill \\textit{{{loc}}}")
+                else:
+                    lines.append(f"{org}")
+            bullets = exp.get("bullets", [])
+            if bullets:
+                lines.append(r"\begin{resumeItemize}")
+                for bullet in bullets:
+                    lines.append(f"    \\resumeItem{{{escape_latex(bullet)}}}")
+                lines.append(r"\end{resumeItemize}")
+            elif i < len(experience) - 1:
+                lines.append(r"\\[2pt]")
+
+    if achievements:
+        lines.extend([
+            "",
+            r"% ---------- ACHIEVEMENTS ----------",
+            r"\section*{Achievements}",
+            r"\begin{resumeItemize}",
+        ])
+        for ach in achievements:
+            lines.append(f"    \\resumeItem{{{format_achievement(ach, latex=True)}}}")
         lines.append(r"\end{resumeItemize}")
 
     if languages:
@@ -271,6 +306,7 @@ def render_resume_card_html(data: dict, variant_id: str) -> str:
     skills = data.get("skills", [])
     projects = data.get("projects", [])
     experience = data.get("experience", [])
+    achievements = data.get("achievements", [])
     languages = data.get("languages", [])
 
     skills_html = ""
@@ -341,14 +377,44 @@ def render_resume_card_html(data: dict, variant_id: str) -> str:
             </div>
             """
         bullets = "".join(f"<li>{b}</li>" for b in exp.get("bullets", []))
+        bullets_html = f'<ul class="bullet-list">{bullets}</ul>' if bullets else ""
         exp_html += f"""
         <div class="card exp-card">
             {role_header}
-            <ul class="bullet-list">
-                {bullets}
-            </ul>
+            {bullets_html}
         </div>
         """
+
+    experience_sec = (
+        f"""
+        <!-- Experience -->
+        <section class="resume-sec">
+            <h2 class="section-heading">Experience</h2>
+            {exp_html}
+        </section>
+        """
+        if experience
+        else ""
+    )
+
+    ach_items = "".join(
+        f"<li>{format_achievement(ach, latex=False)}</li>" for ach in achievements
+    )
+    achievements_sec = (
+        f"""
+        <!-- Achievements -->
+        <section class="resume-sec">
+            <h2 class="section-heading">Achievements</h2>
+            <div class="card">
+                <ul class="bullet-list">
+                    {ach_items}
+                </ul>
+            </div>
+        </section>
+        """
+        if achievements
+        else ""
+    )
 
     lang_tags = "".join(f'<span class="badge badge-accent">{lang}</span>' for lang in languages)
 
@@ -411,11 +477,8 @@ def render_resume_card_html(data: dict, variant_id: str) -> str:
             {projects_html}
         </section>
 
-        <!-- Technical Experience & Leadership -->
-        <section class="resume-sec">
-            <h2 class="section-heading">Technical Experience & Leadership</h2>
-            {exp_html}
-        </section>
+        {experience_sec}
+        {achievements_sec}
         {languages_sec}
     </article>
     """
@@ -1103,6 +1166,7 @@ def build_standalone_print_html(data: dict, compact: bool = False) -> str:
     skills = data.get("skills", [])
     projects = data.get("projects", [])
     experience = data.get("experience", [])
+    achievements = data.get("achievements", [])
     languages = data.get("languages", [])
 
     page_margin = "5.5mm 8mm 5.5mm 8mm" if compact else "8mm 11mm 8mm 11mm"
@@ -1203,14 +1267,36 @@ def build_standalone_print_html(data: dict, compact: bool = False) -> str:
             </div>
             """
         bullets = "".join(f"<li>{b}</li>" for b in exp.get("bullets", []))
+        bullets_html = f'<ul class="exp-bullets">{bullets}</ul>' if bullets else ""
         exp_rows += f"""
         <div class="exp-item">
             {role_head}
-            <ul class="exp-bullets">
-                {bullets}
-            </ul>
+            {bullets_html}
         </div>
         """
+
+    experience_sec = (
+        f"""
+        <div class="sec-title">Experience</div>
+        {exp_rows}
+        """
+        if experience
+        else ""
+    )
+
+    ach_items = "".join(
+        f"<li>{format_achievement(ach, latex=False)}</li>" for ach in achievements
+    )
+    achievements_sec = (
+        f"""
+        <div class="sec-title">Achievements</div>
+        <ul class="exp-bullets">
+            {ach_items}
+        </ul>
+        """
+        if achievements
+        else ""
+    )
 
     languages_sec = (
         f"""
@@ -1503,8 +1589,8 @@ def build_standalone_print_html(data: dict, compact: bool = False) -> str:
         <div class="sec-title">Technical Projects</div>
         {projects_rows}
 
-        <div class="sec-title">Technical Experience & Leadership</div>
-        {exp_rows}
+        {experience_sec}
+        {achievements_sec}
         {languages_sec}
     </div>
 </body>

@@ -38,36 +38,36 @@
   ],
   "skills": [
     {
-      "category": "Hardware & Embedded Systems",
-      "items": "ESP32-C6 (RISC-V), ESP32, ESP32-CAM, Raspberry Pi 5, Arduino UNO, Altera DE2 FPGA, Bare-Metal MMIO, Oscilloscope (DSO), Logic Analyzer, JTAG/SWD, GDB, OpenOCD, CST Studio, Keysight ADS"
+      "category": "Languages",
+      "items": "Embedded C, C++, Python, TypeScript, JavaScript, Java, SQL, RISC-V Assembly"
     },
     {
-      "category": "Firmware & Low-Level Development",
-      "items": "Bare-Metal C/C++, FreeRTOS, Zephyr RTOS, ESP-IDF (v6), RISC-V Assembly, Device Drivers, BSP, HAL, ISR, DMA, Timers, PWM, ADC, Low-Power Modes"
+      "category": "Embedded & Firmware",
+      "items": "FreeRTOS, Zephyr RTOS, ESP-IDF, Bare-Metal MMIO, Device Drivers, HAL/BSP, ISR, DMA, PWM/ADC"
     },
     {
-      "category": "PCB Design & EDA Tools",
-      "items": "Printed Circuit Board (PCB) Design, KiCad, Proteus, EasyEDA, Schematic Capture, 2/4-Layer Layout, Routing, DRC/ERC, Gerber & BOM, Soldering & Board Bring-up"
+      "category": "Hardware & Lab",
+      "items": "ESP32-C6 (RISC-V), ESP32, ESP32-CAM, Raspberry Pi 5, Arduino UNO, Altera DE2 FPGA, JTAG/SWD, GDB, OpenOCD, Oscilloscope, Logic Analyzer"
     },
     {
-      "category": "Hardware Protocols & Interfacing",
-      "items": "I2C, SPI, UART/USART, CAN Bus, GPIO, PWM, ADC, MMIO, MQTT, LoRaWAN, ESP-NOW, WebSockets, HTTP/REST"
+      "category": "Protocols",
+      "items": "I2C, SPI, UART, CAN Bus, GPIO, MQTT, LoRaWAN, ESP-NOW, WebSockets, HTTP/REST"
     },
     {
-      "category": "Programming Languages",
-      "items": "C, Embedded C, C++, Python, JavaScript (ES6+), TypeScript, Java, SQL, RISC-V Assembly"
+      "category": "EDA, PCB & RF",
+      "items": "KiCad, Proteus, EasyEDA, Schematic Capture, 2/4-Layer PCB Layout, Board Bring-up, CST Studio, Keysight ADS"
     },
     {
-      "category": "Software & Web Development",
-      "items": "React.js, Next.js, Node.js, Express.js, FastAPI, Flask, WebAssembly (WASM), Web Workers, REST APIs"
+      "category": "Web & Backend",
+      "items": "React.js, Next.js, Node.js, Express.js, FastAPI, Flask, WebAssembly (WASM), Web Workers"
     },
     {
-      "category": "Cloud, Databases & DevOps",
-      "items": "Supabase (PostgreSQL), Firebase, HiveMQ, ThingSpeak, AWS IoT Core, Google Cloud Platform, MongoDB, Docker, Git, GitHub Actions (CI/CD)"
+      "category": "Cloud, DB & DevOps",
+      "items": "AWS IoT Core, GCP, Supabase (PostgreSQL), MongoDB, Firebase, HiveMQ, ThingSpeak, Docker, Git, GitHub Actions"
     },
     {
-      "category": "Core CS & Problem Solving",
-      "items": "Data Structures & Algorithms (LeetCode streak), OOP, Concurrency, Multithreading, RTOS Architecture (FreeRTOS & Zephyr)"
+      "category": "Core CS",
+      "items": "Data Structures & Algorithms, OOP, Concurrency, Multithreading"
     }
   ],
   "projects": [
@@ -167,15 +167,15 @@
   ],
   "experience": [
     {
-      "role": "Executive Technical Organizer",
-      "organization": "IETE Students' Forum (ISF)",
-      "period": "2024 -- Present",
-      "location": "Chennai, India",
-      "bullets": [
-        "Spearheaded technical hackathons and hands-on embedded workshops, mentoring 500+ student engineers across firmware development, microcontroller interfacing, and MCU bring-up",
-        "Conceptualized, engineered, and brought up 10+ embedded and full-stack systems end-to-end, spanning custom 2/4-layer PCB layout, bare-metal firmware, and real-time cloud telemetry",
-        "Architected open-source software tools (iCreatePDF, QRLoop, FlashESP), adopting WebAssembly, TypeScript, and modern API architectures with 100% test pass rate"
-      ]
+      "role": "Service Associate (Internship)",
+      "organization": "Zebronics India Pvt. Ltd.",
+      "period": "Oct 2026 -- Present"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Top 10 Finalist",
+      "event": "SAGE RF Microwave and Wireless Student Design Competition 2026"
     }
   ]
 }

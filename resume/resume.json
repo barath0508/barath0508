@@ -38,32 +38,32 @@
   ],
   "skills": [
     {
+      "category": "Languages",
+      "items": "Embedded C, C++, RISC-V Assembly, Python, Java, SQL, Bash"
+    },
+    {
       "category": "Embedded & Firmware",
-      "items": "Bare-Metal C/C++, FreeRTOS, Zephyr RTOS, ESP-IDF (v6), RISC-V Assembly, Device Drivers, BSP, HAL, ISR, DMA, Timers, PWM, ADC, Low-Power Modes"
+      "items": "FreeRTOS, Zephyr RTOS, ESP-IDF, Bare-Metal MMIO, Device Drivers, HAL/BSP, ISR, DMA, PWM/ADC"
     },
     {
-      "category": "Hardware & Microcontrollers",
-      "items": "ESP32-C6 (RISC-V), ESP32, ESP32-CAM, Raspberry Pi 5, Arduino UNO, Altera DE2 FPGA, Sensor Fusion (6-DOF IMU, Accelerometer, Gyroscope)"
+      "category": "Hardware & MCUs",
+      "items": "ESP32-C6 (RISC-V), ESP32, ESP32-CAM, Raspberry Pi 5, Arduino UNO, Altera DE2 FPGA, 6-DOF IMU"
     },
     {
-      "category": "PCB Design & EDA Tools",
-      "items": "Printed Circuit Board (PCB) Design, KiCad, Proteus, Schematic Capture, 2/4-Layer Layout, Routing, DRC/ERC, Gerber & BOM, Soldering & Board Bring-up"
+      "category": "Protocols",
+      "items": "I2C, SPI, UART, CAN Bus, GPIO, MQTT, LoRaWAN, ESP-NOW, WebSockets, HTTP/REST"
     },
     {
-      "category": "Protocols & Interfacing",
-      "items": "I2C, SPI, UART/USART, CAN Bus, GPIO, Memory-Mapped I/O (MMIO), MQTT, LoRaWAN, ESP-NOW, WebSockets, HTTP/REST"
+      "category": "EDA, PCB & RF",
+      "items": "KiCad, Proteus, Schematic Capture, 2/4-Layer PCB Layout, Board Bring-up, CST Studio, Keysight ADS"
     },
     {
-      "category": "Programming Languages",
-      "items": "Embedded C, C (C99/C11), C++ (C++17), Python, Java, SQL, RISC-V Assembly, Bash"
+      "category": "Cloud & IoT",
+      "items": "AWS IoT Core, GCP, Firebase, HiveMQ, ThingSpeak, BlynkIoT"
     },
     {
-      "category": "Cloud & IoT Platforms",
-      "items": "HiveMQ, ThingSpeak, Firebase, BlynkIoT, Google Cloud Platform (GCP), AWS IoT Core"
-    },
-    {
-      "category": "Developer Tools & Lab Equipment",
-      "items": "Git, GitHub Actions (CI/CD), VS Code, PlatformIO, Linux/Bash, GDB, OpenOCD, JTAG/SWD, Oscilloscope (DSO), Logic Analyzer, Multimeter, CST Studio, Keysight ADS"
+      "category": "Lab & Dev Tools",
+      "items": "Git, GitHub Actions, PlatformIO, Linux, GDB, OpenOCD, JTAG/SWD, Oscilloscope, Logic Analyzer, Multimeter"
     }
   ],
   "projects": [
@@ -115,14 +115,15 @@
   ],
   "experience": [
     {
-      "role": "Executive Technical Organizer & Firmware Lead",
-      "organization": "IETE Students' Forum (ISF)",
-      "period": "2024 -- Present",
-      "location": "Chennai, India",
-      "bullets": [
-        "Spearheaded technical hackathons and hands-on embedded systems workshops, mentoring 500+ student engineers across firmware development, sensor interfacing, and MCU bring-up",
-        "Led end-to-end engineering of 10+ embedded and IoT hardware prototypes, spanning custom PCB bring-up, bare-metal firmware, and real-time cloud dashboards"
-      ]
+      "role": "Service Associate (Internship)",
+      "organization": "Zebronics India Pvt. Ltd.",
+      "period": "Oct 2026 -- Present"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Top 10 Finalist",
+      "event": "SAGE RF Microwave and Wireless Student Design Competition 2026"
     }
   ]
 }
